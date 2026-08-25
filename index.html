@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f0f14">
+  <title>Museum AR Guide</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Landing Page -->
+    <section id="page-landing" class="page active">
+      <div class="landing-content">
+        <div class="logo-ring">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+            <circle cx="32" cy="32" r="18" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+            <circle cx="32" cy="32" r="8" fill="currentColor"/>
+            <line x1="32" y1="4" x2="32" y2="14" stroke="currentColor" stroke-width="2"/>
+            <line x1="32" y1="50" x2="32" y2="60" stroke="currentColor" stroke-width="2"/>
+            <line x1="4" y1="32" x2="14" y2="32" stroke="currentColor" stroke-width="2"/>
+            <line x1="50" y1="32" x2="60" y2="32" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
+        <h1>Museum AR Guide</h1>
+        <p class="subtitle">Point your camera at an exhibit to discover its story</p>
+        <button id="btn-start-scan" class="btn btn-primary">
+          <span class="btn-icon">📷</span>
+          Start Scan
+        </button>
+        <p class="hint">Simulated AR experience — no camera access required</p>
+      </div>
+      <div class="landing-bg"></div>
+    </section>
+
+    <!-- Camera / Scan View -->
+    <section id="page-scan" class="page">
+      <div class="camera-view">
+        <img src="https://images.unsplash.com/photo-1566127444979-b3d2a6455d85?w=800&q=80" alt="Museum gallery" class="camera-bg">
+        <div class="scan-overlay">
+          <div class="scan-frame">
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+            <div class="scan-line"></div>
+          </div>
+          <p class="scan-status">Scanning exhibit…</p>
+        </div>
+        <div id="ar-info-card" class="ar-info-card hidden">
+          <div class="ar-card-glow"></div>
+          <div class="ar-card-content">
+            <span class="ar-badge">Exhibit Detected</span>
+            <h2>The Starry Night</h2>
+            <p class="ar-artist">Vincent van Gogh · 1889</p>
+            <p class="ar-snippet">A swirling night sky over a quiet village — one of the most recognized paintings in Western art.</p>
+            <button id="btn-view-detail" class="btn btn-card">View Details →</button>
+          </div>
+        </div>
+      </div>
+      <button id="btn-back-landing" class="btn-icon-only" aria-label="Go back">✕</button>
+    </section>
+
+    <!-- Detail Page -->
+    <section id="page-detail" class="page">
+      <header class="detail-header">
+        <button id="btn-back-scan" class="btn-icon-only" aria-label="Go back">←</button>
+        <span class="detail-title">Exhibit Details</span>
+      </header>
+      <div class="detail-content">
+        <div class="detail-hero">
+          <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&q=80" alt="The Starry Night">
+        </div>
+        <div class="detail-body">
+          <span class="tag">Post-Impressionism</span>
+          <h1>The Starry Night</h1>
+          <p class="meta">Vincent van Gogh · Oil on canvas · 1889 · MoMA, New York</p>
+          <p class="description">
+            Painted from the window of his asylum room at Saint-Rémy-de-Provence, Van Gogh depicted the view before sunrise with an imaginary village added. The swirling sky and luminous crescent moon have made this one of the most reproduced images in art history.
+          </p>
+          <div class="detail-stats">
+            <div class="stat">
+              <span class="stat-value">73 × 92 cm</span>
+              <span class="stat-label">Dimensions</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">1889</span>
+              <span class="stat-label">Year</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">MoMA</span>
+              <span class="stat-label">Location</span>
+            </div>
+          </div>
+          <button id="btn-ask-ai" class="btn btn-ai">
+            <span class="ai-icon">✨</span>
+            Ask AI about this exhibit
+          </button>
+          <div id="ai-response" class="ai-response hidden">
+            <div class="ai-avatar">AI</div>
+            <div class="ai-bubble">
+              <p id="ai-text"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Error State -->
+    <section id="page-error" class="page">
+      <div class="error-content">
+        <div class="error-icon">⚠️</div>
+        <h2>Scan Failed</h2>
+        <p>We couldn't detect an exhibit. Make sure you're facing the artwork and the lighting is adequate.</p>
+        <button id="btn-retry" class="btn btn-primary">Try Again</button>
+        <button id="btn-error-home" class="btn btn-ghost">Back to Home</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
